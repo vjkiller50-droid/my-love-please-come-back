@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One More Chance, My Heart ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #4a0e2e 0%, #240717 55%, #11030b 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            padding: 22px 0;
+        }
+
+        /* Tap-to-Start Overlay */
+        .entry-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(18, 4, 12, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            cursor: pointer;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .entry-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .entry-heart {
+            font-size: 64px;
+            margin-bottom: 14px;
+            animation: heartbeat 1.4s infinite;
+        }
+
+        .entry-overlay h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: #ffc2d1;
+            margin-bottom: 10px;
+        }
+
+        .entry-overlay p {
+            font-size: 0.95rem;
+            color: #ffe5ec;
+            margin-bottom: 22px;
+            max-width: 340px;
+        }
+
+        .entry-btn {
+            padding: 13px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.55);
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: rgba(255, 143, 163, 0.65);
+            animation: floatUp 6.5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5) rotate(40deg);
+                opacity: 0;
+            }
+        }
+
+        /* Floating Music Toggle */
+        .music-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 10;
+            background: rgba(255, 77, 109, 0.35);
+            border: 1px solid rgba(255, 194, 209, 0.55);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .music-btn.playing {
+            animation: pulseMusic 1.5s infinite;
+        }
+
+        @keyframes pulseMusic {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        /* Main Card */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 194, 209, 0.28);
+            border-radius: 26px;
+            padding: 32px 22px;
+            width: 92%;
+            max-width: 465px;
+            text-align: center;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Rectangular Screen-Recorded Video Frame */
+        .video-frame {
+            width: 100%;
+            max-height: 360px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            padding: 4px;
+            background: linear-gradient(45deg, #ff4d6d, #ffc2d1, #ff758f);
+            box-shadow: 0 10px 28px rgba(255, 77, 109, 0.45);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: auto;
+            max-height: 352px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #12030a;
+            display: block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffc2d1;
+            background: rgba(255, 77, 109, 0.2);
+            border: 1px solid rgba(255, 194, 209, 0.3);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.55rem;
+            color: #ffc2d1;
+            margin-bottom: 12px;
+            text-shadow: 0 0 12px rgba(255, 77, 109, 0.5);
+        }
+
+        .tamil-quote {
+            font-size: 0.96rem;
+            color: #fff0f4;
+            line-height: 1.78;
+            margin-bottom: 18px;
+            background: rgba(255, 77, 109, 0.14);
+            padding: 15px;
+            border-radius: 16px;
+            border-left: 3px solid #ff758f;
+        }
+
+        .message {
+            font-size: 0.91rem;
+            color: #f9dce3;
+            line-height: 1.68;
+            margin-bottom: 24px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 56px;
+        }
+
+        button.action-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+            color: #fff;
+            box-shadow: 0 6px 22px rgba(255, 77, 109, 0.55);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.07);
+        }
+
+        #noBtn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffe5ec;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        #loveMessage {
+            display: none;
+            margin-top: 12px;
+            animation: fadeIn 0.9s ease;
+        }
+
+        #loveMessage h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3rem;
+            color: #ff9eb0;
+            margin-bottom: 10px;
+        }
+
+        #loveMessage p {
+            font-size: 0.96rem;
+            color: #fff0f4;
+            line-height: 1.7;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.78rem;
+            color: rgba(255, 214, 224, 0.68);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tap-to-Open Romantic Curtain -->
+    <div class="entry-overlay" id="entryOverlay" onclick="openSurprise()">
+        <div class="entry-heart">🌹</div>
+        <h2>For My Favorite Person</h2>
+        <p>Every heartbeat still whispers your name. Tap to open with music.</p>
+        <button type="button" class="entry-btn">Open My Heart 🎵</button>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="song (2).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Music Toggle Button -->
+    <button type="button" class="music-btn" id="musicToggle" onclick="toggleMusic()" title="Play/Pause Music">🔇</button>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="card">
+        <!-- Muted Autoplay Screen-Recorded Video Frame -->
+        <div class="video-frame">
+            <video id="bgVideo" autoplay loop muted playsinline preload="auto">
+                <source src="video (1).mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div id="apologyContent">
+            <span class="tag">From The Bottom Of My Heart</span>
+            <h1>Forgive Me, Jaan</h1>
+
+            <div class="tamil-quote">
+                "நூறு காரணங்கள் கோபப்பட இருந்தாலும்,<br>
+                ஒரு வார்த்தை போதும் உன் அருகில் வர...<br>
+                என் பிழையை மன்னித்து, உன் உலகத்தில்<br>
+                எனக்கு மீண்டும் ஒரு இடம் தருவாயா? 🌙"
+            </div>
+
+            <p class="message">
+                Enna mannichidu chellam. Naan pesina oru vaarthai un manasa valichirukalam, 
+                aana unna vida periya aasai enaku ethuvum illa. 
+                Nee siricha podhum, indha ulagam full-aa velicham varum. 
+                Oru chinna smile, oru chinna reply... athu podhum enna vazha vaika.
+            </p>
+
+            <div class="btn-group">
+                <button type="button" class="action-btn" id="yesBtn" onclick="forgiveMe()">Okay, Come Here 💕</button>
+                <button type="button" class="action-btn" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Still Mad 🙈</button>
+            </div>
+        </div>
+
+        <div id="loveMessage">
+            <h2>You Just Made My Day!</h2>
+            <p>
+                என் மனசுக்கு நிம்மதி கொடுத்ததற்கு ரொம்ப நன்றி...<br>
+                இனி உன் கண்ணீருக்குக் காரணம் நானாக இருக்க மாட்டேன்.<br><br>
+                <strong>Forever Yours, Endless Love ❤️</strong>
+            </p>
+        </div>
+
+        <div class="footer-note" id="audioStatus">Written just for you ✨</div>
+    </div>
+
+    <script>
+        const bgVideo = document.getElementById('bgVideo');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const entryOverlay = document.getElementById('entryOverlay');
+        const audioStatus = document.getElementById('audioStatus');
+
+        function startAudio() {
+            bgVideo.play().catch(() => {});
+            bgMusic.muted = false;
+            bgMusic.volume = 1.0;
+
+            return bgMusic.play().then(() => {
+                musicToggle.innerHTML = '🎵';
+                musicToggle.classList.add('playing');
+                audioStatus.textContent = 'Music playing • Written just for you ✨';
+                return true;
+            }).catch(() => {
+                musicToggle.innerHTML = '🔇';
+                musicToggle.classList.remove('playing');
+                if (bgMusic.error) {
+                    audioStatus.textContent = 'song.mp3 load issue — check file name/format';
+                }
+                return false;
+            });
+        }
+
+        function openSurprise() {
+            entryOverlay.classList.add('hidden');
+            startAudio();
+        }
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                startAudio();
+            } else {
+                bgMusic.pause();
+                musicToggle.innerHTML = '🔇';
+                musicToggle.classList.remove('playing');
+                audioStatus.textContent = 'Music paused • Written just for you ✨';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            bgVideo.play().catch(() => {});
+            bgMusic.play().then(() => {
+                entryOverlay.classList.add('hidden');
+                musicToggle.innerHTML = '🎵';
+                musicToggle.classList.add('playing');
+                audioStatus.textContent = 'Music playing • Written just for you ✨';
+            }).catch(() => {});
+        });
+
+        ['pointerdown', 'keydown'].forEach((evt) => {
+            document.addEventListener(evt, () => {
+                if (bgMusic.paused && entryOverlay.classList.contains('hidden')) {
+                    startAudio();
+                }
+            }, { passive: true });
+        });
+
+        const heartsContainer = document.getElementById('heartsContainer');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '🌹', '💖', '✨', '💕'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4.5) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7500);
+        }
+        setInterval(createHeart, 360);
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * 160 - 80;
+            const y = Math.random() * 120 - 60;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function forgiveMe() {
+            startAudio();
+            document.getElementById('apologyContent').style.display = 'none';
+            document.getElementById('loveMessage').style.display = 'block';
+
+            for (let i = 0; i < 32; i++) {
+                setTimeout(createHeart, i * 55);
+            }
+        }
+    </script>
+
+</body>
+</html>
